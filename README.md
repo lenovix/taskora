@@ -1,40 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🧭 Taskora --- Project Management Web App
 
-## Getting Started
+Taskora adalah aplikasi manajemen proyek berbasis web yang dibangun
+menggunakan **Next.js**, **TypeScript**, **TailwindCSS**, dan
+**SQLite**.\
+Aplikasi ini dirancang untuk membantu tim mengelola proyek, tugas, dan
+anggota tim secara efisien.
 
-First, run the development server:
+------------------------------------------------------------------------
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Fitur Utama
+
+### 🌟 Versi 1.0 (Web MVP)
+
+-   **Dashboard** --- menampilkan ringkasan proyek dan progres tim.
+-   **Project Management** --- membuat, melihat, dan melacak proyek
+    beserta tugasnya.
+-   **Task Board** --- status tugas (To Do, In Progress, Done) dengan
+    progress bar.
+-   **Team Management** --- daftar anggota tim, status online/offline,
+    dan jumlah tugas.
+-   **Settings Page** --- pengaturan profil dan sistem.
+-   **UI Components** --- reusable komponen: Button, Card, Progress,
+    Sidebar, HeaderBar, dll.
+
+### 📈 Versi 2.0 (Rencana)
+
+-   Integrasi autentikasi (login/logout dengan SQLite).
+-   Manajemen peran (Admin, Project Manager, Member).
+-   Komentar & aktivitas real-time (WebSocket).
+-   Export laporan proyek (PDF/CSV).
+-   Notifikasi in-app dan email.
+
+------------------------------------------------------------------------
+
+## 🧱 Teknologi yang Digunakan
+
+  -----------------------------------------------------------------------------------
+  Teknologi                                       Deskripsi
+  ----------------------------------------------- -----------------------------------
+  [Next.js](https://nextjs.org/)                  Framework React modern untuk web
+                                                  app.
+
+  [TypeScript](https://www.typescriptlang.org/)   Superset JavaScript dengan tipe
+                                                  statis.
+
+  [TailwindCSS](https://tailwindcss.com/)         Utility-first CSS framework untuk
+                                                  styling cepat.
+
+  [SQLite](https://www.sqlite.org/)               Database ringan yang mudah
+                                                  digunakan untuk prototipe.
+
+  [Lucide Icons](https://lucide.dev/)             Ikon SVG modern dan ringan.
+  -----------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## ⚙️ Instalasi & Menjalankan Proyek
+
+### 1. Clone repository
+
+``` bash
+git clone https://github.com/username/taskora.git
+cd taskora
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+``` bash
+npm install
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+### 3. Jalankan server pengembangan
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+``` bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Buka <http://localhost:3000> di browser.
 
-## Learn More
+### 4. Build untuk produksi
 
-To learn more about Next.js, take a look at the following resources:
+``` bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+------------------------------------------------------------------------
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Struktur Folder
 
-## Deploy on Vercel
+    taskora/
+    ├── src/
+    │   ├── pages/
+    │   │   ├── index.tsx
+    │   │   ├── projects/
+    │   │   ├── team/
+    │   │   └── settings/
+    │   ├── components/
+    │   │   ├── layout/
+    │   │   └── ui/
+    │   └── lib/
+    ├── public/
+    ├── package.json
+    ├── tailwind.config.ts
+    └── tsconfig.json
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+------------------------------------------------------------------------
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## 👥 Kontributor
+
+  Nama              Peran
+  ----------------- -----------------------------
+  Ichsanul Kamil    Project Manager / Developer
+  ChatGPT (GPT-5)   Asisten Teknis / PM Virtual
+
+------------------------------------------------------------------------
+
+## 📜 Lisensi
+
+Proyek ini menggunakan lisensi **MIT**.\
+Silakan gunakan, ubah, dan kembangkan sesuai kebutuhan.
+
+------------------------------------------------------------------------
+
+✨ *Taskora - Build. Manage. Grow.*

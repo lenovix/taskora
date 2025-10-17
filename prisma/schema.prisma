@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int       @id @default(autoincrement())
+  name           String
+  email          String    @unique
+  password       String
+  projects       Project[] @relation("UserProjects")
+  assignedTasks  Task[]    @relation("AssignedTasks") // ← field balik ke Task.assignee
+  createdAt      DateTime  @default(now())
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  deadline    DateTime?
+  progress    Float     @default(0)
+  ownerId     Int
+  owner       User      @relation("UserProjects", fields: [ownerId], references: [id])
+  tasks       Task[]
+  createdAt   DateTime  @default(now())
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  status      String   @default("todo") // todo, inprogress, done
+  priority    String   @default("medium")
+  projectId   Int
+  project     Project  @relation(fields: [projectId], references: [id])
+  assigneeId  Int?
+  assignee    User?    @relation("AssignedTasks", fields: [assigneeId], references: [id]) // ← tambahkan nama relasi
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
